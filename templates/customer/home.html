@@ -1,0 +1,85 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}
+
+BlinkMart
+
+{% endblock %}
+
+{% block content %}
+
+<h1>
+
+    Welcome to BlinkMart
+
+</h1>
+
+<hr>
+
+<div class="dashboard-cards">
+
+{% for product in products %}
+
+<div class="card">
+
+    {% if product.image %}
+
+    <img
+
+        src="{{ url_for('static', filename='uploads/' + product.image) }}"
+
+        class="product-image"
+
+        alt="{{ product.name }}"
+
+    >
+
+    {% endif %}
+
+    <h3>
+
+        {{ product.name }}
+
+    </h3>
+
+    <p>
+
+        Price :
+        ₹ {{ product.price }}
+
+    </p>
+
+    <p>
+
+        Stock :
+        {{ product.stock }}
+
+    </p>
+
+    <br>
+
+    <div style="margin-top:15px; display:flex; gap:10px;">
+
+        <a
+            href="{{ url_for('product.product_details', id=product.id) }}"
+            class="btn"
+        >
+            View Product
+        </a>
+
+        <a
+            href="{{ url_for('cart.add_to_cart', product_id=product.id) }}"
+            class="btn"
+        >
+            Add To Cart
+        </a>
+
+    </div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,72 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}
+
+Dashboard | BlinkMart
+
+{% endblock %}
+
+{% block content %}
+
+<div class="dashboard">
+
+    <h1>
+
+        Welcome to BlinkMart Dashboard 🚀
+
+    </h1>
+
+    <p>
+
+        Hello,
+
+        <strong>
+
+            {{ session["user_name"] }}
+
+        </strong>
+
+    </p>
+
+    <br>
+
+    <h3>
+
+        Role :
+
+        {{ session["user_role"] }}
+
+    </h3>
+
+    <hr>
+
+    <br>
+
+    <div class="dashboard-actions">
+
+        <a
+            href="{{ url_for('category.categories') }}"
+            class="btn"
+        >
+            Categories
+        </a>
+
+        <a
+            href="{{ url_for('product.products') }}"
+            class="btn"
+        >
+            Products
+        </a>
+
+        <a
+            href="{{ url_for('admin_order.orders') }}"
+            class="btn"
+        >
+            Orders
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

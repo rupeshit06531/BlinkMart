@@ -1,0 +1,131 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}
+
+Shopping Cart
+
+{% endblock %}
+
+{% block content %}
+
+<h1>
+
+Shopping Cart
+
+</h1>
+
+<hr>
+
+{% if cart_items %}
+
+<table class="product-table">
+
+    <thead>
+
+        <tr>
+
+            <th>Product</th>
+
+            <th>Price</th>
+
+            <th>Quantity</th>
+
+            <th>Total</th>
+
+            <th>Action</th>
+
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+        {% for item in cart_items %}
+
+        <tr>
+
+            <td>
+
+                {{ item.product.name }}
+
+            </td>
+
+            <td>
+
+                ₹ {{ item.product.price }}
+
+            </td>
+
+            <td>
+
+                <a href="{{ url_for('cart.decrease_quantity', id=item.id) }}">
+
+                    -
+
+                </a>
+
+                {{ item.quantity }}
+
+                <a href="{{ url_for('cart.increase_quantity', id=item.id) }}">
+
+                    +
+
+                </a>
+
+            </td>
+
+            <td>
+
+                ₹ {{ item.product.price * item.quantity }}
+
+            </td>
+
+            <td>
+
+                <a href="{{ url_for('cart.remove_from_cart', id=item.id) }}">
+
+                    Remove
+
+                </a>
+
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+    </tbody>
+
+</table>
+
+<br>
+
+<h2>
+
+Grand Total : ₹ {{ total }}
+
+</h2>
+
+<br><br>
+
+<a
+    href="{{ url_for('order.checkout') }}"
+    class="btn"
+>
+
+    Checkout
+
+</a>
+
+
+{% else %}
+
+<h3>
+
+Your shopping cart is empty.
+
+</h3>
+
+{% endif %}
+
+{% endblock %}

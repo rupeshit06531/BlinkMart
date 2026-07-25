@@ -1,0 +1,78 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}
+
+{{ product.name }}
+
+{% endblock %}
+
+{% block content %}
+
+<div class="card">
+
+    {% if product.image %}
+
+    <img
+
+        src="{{ url_for('static', filename='uploads/' + product.image) }}"
+
+        class="product-image"
+
+        alt="{{ product.name }}"
+
+    >
+
+    {% endif %}
+
+    <h2>
+
+        {{ product.name }}
+
+    </h2>
+
+    <p>
+
+        <strong>Category :</strong>
+
+        {{ product.category.name }}
+
+    </p>
+
+    <p>
+
+        <strong>Price :</strong>
+
+        ₹ {{ product.price }}
+
+    </p>
+
+    <p>
+
+        <strong>Stock :</strong>
+
+        {{ product.stock }}
+
+    </p>
+
+    <p>
+
+        <strong>Description :</strong>
+
+        {{ product.description }}
+
+    </p>
+
+    <br>
+
+    <a
+        href="#"
+        class="btn"
+    >
+
+        Add To Cart
+
+    </a>
+
+</div>
+
+{% endblock %}
